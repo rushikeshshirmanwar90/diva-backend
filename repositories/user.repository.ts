@@ -251,6 +251,9 @@ export async function eraseAndDelete(id: string) {
         phone: 1,
         passwordHash: 1,
         googleId: 1,
+        // Without this, the same Apple ID signing in again after deleting its
+        // account hits the unique `appleId` index and fails with a 500.
+        appleId: 1,
         avatarUrl: 1,
         emailVerifiedAt: 1,
         phoneVerifiedAt: 1,
